@@ -1,3 +1,22 @@
+# Git dragon 🐉
+
+A flying Western dragon for Logan’s GitHub profile, inspired by the rainbow dragon and blue fire in his dotfiles. Forked from [git-koi](https://github.com/yalongwastaken/git-koi).
+
+The upstream collector reads public GitHub activity. `scripts/dragon.py` renders a transparent looping GIF: lifetime contributions grow the dragon, and contributions over the last seven days speed up its wingbeats. The dragon has rainbow dorsal scales and breathes blue fire.
+
+The fork’s Action downloads the upstream 1.0.2 collector with checksum verification, then runs the Python renderer. Outputs are `dragon.gif` and `dragon.png`; `body` is retained for compatibility but does not affect the dragon. No extra token is required.
+
+## Local rendering
+
+```sh
+python -m pip install Pillow==12.2.0
+python scripts/dragon.py snapshot.json --output-dir dragon
+```
+
+Original project documentation follows.
+
+---
+
 # Git koi
 
 Git koi draws a pixel-art koi from a GitHub account's public activity. Its

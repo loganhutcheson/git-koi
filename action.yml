@@ -1,4 +1,4 @@
-name: git-profile-koi
+name: git-profile-dragon
 description:
   Draw a GitHub account's koi from its public activity as a looping GIF, a still
   PNG, and a preview, for a profile README.
@@ -17,7 +17,7 @@ inputs:
     description:
       Folder, relative to the workspace, that receives koi.gif, koi.png, and
       preview.html.
-    default: koi
+    default: dragon
   token:
     description:
       Token for reading the account's public data; the built-in token is enough.
@@ -66,11 +66,13 @@ runs:
         KOI_LOGIN: ${{ inputs.login }}
       run:
         git-koi collect "$KOI_LOGIN" --output "$RUNNER_TEMP/koi-snapshot.json"
-    - name: Render the koi
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.13'
+    - name: Render the flying dragon
       shell: bash
       env:
-        KOI_BODY: ${{ inputs.body }}
-        KOI_OUTPUT_DIR: ${{ inputs.output-dir }}
-      run:
-        git-koi render "$RUNNER_TEMP/koi-snapshot.json" --output-dir
-        "$KOI_OUTPUT_DIR" --body "$KOI_BODY"
+        DRAGON_OUTPUT_DIR: ${{ inputs.output-dir }}
+      run: |
+        python -m pip install Pillow==12.2.0
+        python "$GITHUB_ACTION_PATH/scripts/dragon.py" "$RUNNER_TEMP/koi-snapshot.json" --output-dir "$DRAGON_OUTPUT_DIR"
