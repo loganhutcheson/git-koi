@@ -1,22 +1,20 @@
 name: git-profile-dragon
 description:
-  Draw a GitHub account's koi from its public activity as a looping GIF, a still
-  PNG, and a preview, for a profile README.
+  Draw a flying dragon from public GitHub activity as a looping GIF and PNG.
 branding:
   icon: droplet
   color: blue
 
 inputs:
   login:
-    description: Account whose koi to draw.
+    description: Account whose activity grows the dragon.
     default: ${{ github.repository_owner }}
   body:
-    description: Body color, one of white, black, asagi, tea, gold, or platinum.
+    description: Compatibility input; the dragon uses its own rainbow palette.
     default: white
   output-dir:
     description:
-      Folder, relative to the workspace, that receives koi.gif, koi.png, and
-      preview.html.
+      Folder, relative to the workspace, that receives dragon.gif and dragon.png.
     default: dragon
   token:
     description:
